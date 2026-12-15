@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Background } from "./components/Background";
 import { Subtitles } from "./components/Subtitles";
 
@@ -43,6 +43,14 @@ export const Scene1: React.FC = () => {
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       </div>
+
+      {/* Manim number card (rendered from manim/deal_numbers.py) */}
+      <Sequence from={522} durationInFrames={192}>
+        <OffthreadVideo
+          src={staticFile("media/deal-numbers.mp4")}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        />
+      </Sequence>
 
       <Subtitles t={t} />
       <Audio src={staticFile("media/scene1_audio.wav")} />

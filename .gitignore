@@ -7,3 +7,5 @@ public/media/
 *.log
 graphics/
 vendor/
+media/
+__pycache__/

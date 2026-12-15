@@ -65,7 +65,7 @@ python3 pipeline/preprocess.py \
 
 Lapisan kreatif yang dirujuk: **Lemo Opuscar** (gaya film), **video-shotcraft** (resep shot/movement), **Manim** (animasi angka), **librosa** (beat cuts), **Remotion** (render).
 
-Catatan: Manim belum bisa dipasang di mesin ini karena `manimpango` perlu header `Python.h` (`python3-dev`) yang tidak tersedia tanpa akses sudo.
+Catatan: Manim v0.22.1 terpasang; klip angka dirender dari `manim/deal_numbers.py` (`manim render -qh --fps 30 manim/deal_numbers.py DealNumbers`) lalu dipakai di Scene 1 lewat Remotion.
 
 ## Aset
 
