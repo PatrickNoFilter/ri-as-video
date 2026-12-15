@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate } from "remotion";
 import manifest from "../data/manifest.json";
+import { Globe3D } from "./Globe3D";
 
 const BEATS: number[] = (manifest as any).narration.beats;
 const beatPulse = (t: number) => {
@@ -150,8 +151,17 @@ export const Background: React.FC<{ t: number }> = ({ t }) => {
       ))}
 
       {/* globe */}
-      <div style={{ position: "absolute", left: 1336, top: 124, transform: `scale(${1 + 0.012 * beatPulse(t)})`, transformOrigin: "200px 200px" }}>
-        <Globe t={t} opacity={0.55 * Math.min(1, Math.max(0, (18 - t) / 1.5))} />
+      <div
+        style={{
+          position: "absolute",
+          left: 1286,
+          top: 74,
+          opacity: Math.min(1, Math.max(0, (18 - t) / 1.5)),
+          transform: `scale(${1 + 0.012 * beatPulse(t)})`,
+          transformOrigin: "220px 220px",
+        }}
+      >
+        <Globe3D size={440} />
       </div>
 
       {/* kicker / brand */}

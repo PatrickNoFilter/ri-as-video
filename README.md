@@ -1,6 +1,6 @@
 # RI–AS Rp 62,5 T · Explainer Video (Remotion)
 
-Video explainer 16:9 tentang 7 kesepakatan RI–AS senilai USD 3,4 miliar (≈ Rp 62,56 triliun) di G20 Miami 2026. Visual dibuat dengan **Remotion** (React), narasi direkam sendiri, dan webcam disinkronkan ke narasi.
+Video explainer 16:9 tentang 7 kesepakatan RI–AS senilai USD 3,4 miliar (≈ Rp 62,56 triliun) di G20 Miami 2026. Visual dibuat dengan **Remotion** (React) + **Three.js** (`@remotion/three`), narasi direkam sendiri, dan webcam disinkronkan ke narasi.
 
 ## Struktur
 
