@@ -2,8 +2,10 @@ import React from "react";
 import { AbsoluteFill, Audio, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Background } from "./components/Background";
 import { Subtitles } from "./components/Subtitles";
+import { themes, Variant } from "./theme";
 
-export const Scene1: React.FC = () => {
+export const Scene1: React.FC<{ variant?: Variant }> = ({ variant = "dark" }) => {
+  const C = themes[variant];
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -18,8 +20,8 @@ export const Scene1: React.FC = () => {
   const border = 4 * (1 - f);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0A0B0D" }}>
-      <Background t={t} />
+    <AbsoluteFill style={{ backgroundColor: C.bg }}>
+      <Background t={t} variant={variant} />
 
       <div
         style={{
@@ -30,8 +32,8 @@ export const Scene1: React.FC = () => {
           height,
           borderRadius: 14 * (1 - f),
           overflow: "hidden",
-          border: `${border}px solid rgba(244,241,234,0.9)`,
-          boxShadow: f < 0.5 ? "0 18px 50px rgba(0,0,0,0.55)" : "none",
+          border: `${border}px solid ${C.camBorder}`,
+          boxShadow: f < 0.5 ? "0 18px 50px rgba(0,0,0,0.45)" : "none",
           background: "#000",
         }}
       >
@@ -43,12 +45,12 @@ export const Scene1: React.FC = () => {
 
       {/* overlay while the webcam is fullscreen, so the opening still has context */}
       {f > 0.65 && (
-        <div style={{ position: "absolute", left: 96, top: 104, fontFamily: "'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 24, letterSpacing: 6, color: "#E8B04B", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
+        <div style={{ position: "absolute", left: 96, top: 104, fontFamily: "'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 24, letterSpacing: 6, color: C.accent, textShadow: `0 2px 12px ${C.shadow}` }}>
           G20 MIAMI · DESEMBER 2026
         </div>
       )}
 
-      <Subtitles t={t} />
+      <Subtitles t={t} variant={variant} />
       <Audio src={staticFile("media/scene1_audio.wav")} />
     </AbsoluteFill>
   );

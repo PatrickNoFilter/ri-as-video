@@ -1,11 +1,13 @@
 import React from "react";
 import data from "../data/scene1_words.json";
+import { themes, Variant } from "../theme";
 
 type Word = { text: string; start: number; end: number };
 type Event = { start: number; end: number; lines: Word[][] };
 const events = (data as { events: Event[] }).events;
 
-export const Subtitles: React.FC<{ t: number }> = ({ t }) => {
+export const Subtitles: React.FC<{ t: number; variant?: Variant }> = ({ t, variant = "dark" }) => {
+  const C = themes[variant];
   const ev = events.find((e) => t >= e.start && t <= e.end);
   if (!ev) return null;
   return (
@@ -19,8 +21,8 @@ export const Subtitles: React.FC<{ t: number }> = ({ t }) => {
         fontWeight: 700,
         fontSize: 56,
         lineHeight: 1.24,
-        color: "#F4F1EA",
-        textShadow: "0 3px 18px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,1)",
+        color: C.ink,
+        textShadow: `0 3px 18px ${C.shadow}, 0 0 2px ${C.shadow}`,
         letterSpacing: -0.5,
       }}
     >
@@ -33,7 +35,7 @@ export const Subtitles: React.FC<{ t: number }> = ({ t }) => {
               <span
                 key={wi}
                 style={{
-                  color: current ? "#E8B04B" : spoken ? "#F4F1EA" : "#6B7078",
+                  color: current ? C.accent : spoken ? C.ink : C.unspoken,
                   transition: "none",
                   display: "inline-block",
                   transform: current ? "translateY(-1px) scale(1.03)" : "none",
