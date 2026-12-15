@@ -1,0 +1,8 @@
+node_modules/
+work/
+out/
+assets/
+public/media/
+.DS_Store
+*.log
+graphics/
