@@ -1,5 +1,12 @@
 import React from "react";
 import { interpolate } from "remotion";
+import manifest from "../data/manifest.json";
+
+const BEATS: number[] = (manifest as any).narration.beats;
+const beatPulse = (t: number) => {
+  const d = BEATS.reduce((best, b) => Math.min(best, Math.abs(t - b)), 9);
+  return Math.exp(-Math.pow(d / 0.16, 2));
+};
 
 export const win = (t: number, a: number, b: number, fi = 0.5, fo = 0.5) =>
   interpolate(t, [a, a + fi, b - fo, b], [0, 1, 1, 0], {
@@ -113,7 +120,7 @@ export const Background: React.FC<{ t: number }> = ({ t }) => {
           height: 1600,
           left: 500,
           top: -400,
-          background: "radial-gradient(circle, rgba(232,176,75,0.10), rgba(232,176,75,0) 62%)",
+          background: `radial-gradient(circle, rgba(232,176,75,${0.10 + 0.08 * beatPulse(t)}), rgba(232,176,75,0) 62%)`,
         }}
       />
       {/* grid */}
@@ -143,7 +150,7 @@ export const Background: React.FC<{ t: number }> = ({ t }) => {
       ))}
 
       {/* globe */}
-      <div style={{ position: "absolute", left: 1336, top: 124 }}>
+      <div style={{ position: "absolute", left: 1336, top: 124, transform: `scale(${1 + 0.012 * beatPulse(t)})`, transformOrigin: "200px 200px" }}>
         <Globe t={t} opacity={0.55 * Math.min(1, Math.max(0, (18 - t) / 1.5))} />
       </div>
 

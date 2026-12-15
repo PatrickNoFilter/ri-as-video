@@ -48,6 +48,25 @@ Hasil pada dua jendela 45 detik: offset **+69 frame (+2,76 dtk)** dan **+70 fram
 
 Timing kata berasal dari ASR offline (`faster-whisper small`, bahasa Indonesia), lalu kata naskah dipetakan ke kata ASR dengan difflib. Teks yang tampil memakai ejaan naskah, timing mengikuti suara. Subtitle ditempatkan sebaris dengan frame webcam (margin kiri 460 px, bawah 100 px) dan menyala per kata.
 
+## Pipeline pra-produksi
+
+`pipeline/preprocess.py` menjalankan tahap sebelum lapisan kreatif:
+
+1. **Deteksi durasi narasi** + interval bicara + beat grid (`librosa`).
+2. **Sinkronisasi webcam** memakai offset SyncNet (positif = webcam lebih maju).
+3. **Musik latar**: loop dengan crossfade 4 dtk, fade-in 1 dtk, fade-out 3 dtk, ducking −9 dB saat narasi, ramp 0,35 dtk.
+4. **Manifest** untuk Remotion: `public/data/manifest.json` (durasi, offset, beat, scene, path musik).
+
+```bash
+python3 pipeline/preprocess.py \
+  --narration assets/narration.wav --music assets/music.m4a \
+  --webcam assets/webcam.mkv --alignment work/alignment.json
+```
+
+Lapisan kreatif yang dirujuk: **Lemo Opuscar** (gaya film), **video-shotcraft** (resep shot/movement), **Manim** (animasi angka), **librosa** (beat cuts), **Remotion** (render).
+
+Catatan: Manim belum bisa dipasang di mesin ini karena `manimpango` perlu header `Python.h` (`python3-dev`) yang tidak tersedia tanpa akses sudo.
+
 ## Aset
 
 File sumber (webcam `.mkv`, narasi `.wav`, musik) dan hasil render tidak di-commit karena besar. Simpan di `public/media/` sebelum render.
