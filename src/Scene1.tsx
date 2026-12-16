@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Background } from "./components/Background";
 import { Subtitles } from "./components/Subtitles";
+import { CaptionNews } from "./components/CaptionNews";
 import { themes, Variant } from "./theme";
 
 export const Scene1: React.FC<{ variant?: Variant }> = ({ variant = "dark" }) => {
@@ -50,7 +51,7 @@ export const Scene1: React.FC<{ variant?: Variant }> = ({ variant = "dark" }) =>
         </div>
       )}
 
-      <Subtitles t={t} variant={variant} />
+      {variant === "news" ? <CaptionNews t={t} variant={variant} /> : <Subtitles t={t} variant={variant} />}
       <Audio src={staticFile("media/scene1_audio.wav")} />
     </AbsoluteFill>
   );

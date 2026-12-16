@@ -67,6 +67,13 @@ Lapisan kreatif yang dirujuk: **Lemo Opuscar** (gaya film), **video-shotcraft** 
 
 Catatan: Manim v0.22.1 terpasang; klip angka dirender dari `manim/deal_numbers.py` (`manim render -qh --fps 30 manim/deal_numbers.py DealNumbers`) lalu dipakai di Scene 1 lewat Remotion.
 
+## Lapisan gaya & shot
+
+- **Style** dari Lemo Opuscar (`vendor/lemo-opuscar`): Scene 1 varian `news` mengikuti aturan `styles/caption-news/STYLE.md` — caption besar sebagai grafis utama, source tag, palet ivory/honey/red, dan angka yang rolling.
+- **Movement** dari video-shotcraft (`vendor/video-shotcraft`), diadaptasi ke Remotion:
+  - `references/shots/typography/marker-underline-title.md` → `src/shots/MarkerUnderline.tsx`
+  - `references/shots/data/gauge-readout-moves.md` → `src/shots/NeedleGauge.tsx`
+
 ## Aset
 
 File sumber (webcam `.mkv`, narasi `.wav`, musik) dan hasil render tidak di-commit karena besar. Simpan di `public/media/` sebelum render.

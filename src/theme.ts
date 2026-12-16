@@ -35,6 +35,23 @@ export const themes = {
     unspoken: "#B4A997",
     camBorder: "rgba(18,20,24,0.9)",
   },
+  news: {
+    bg: "#F7F5EF",
+    ink: "#0E0E0C",
+    accent: "#E8A400",
+    accent2: "#E0453A",
+    accent3: "#1F5FBF",
+    dim: "#8D8B83",
+    card: "#FFFFFF",
+    line: "#D8D0C2",
+    grid: "#0E0E0C",
+    glow: "rgba(255,194,26,0.22)",
+    footer: "#8D8B83",
+    accentInk: "#0E0E0C",
+    shadow: "rgba(255,255,255,0.92)",
+    unspoken: "#B4A997",
+    camBorder: "rgba(14,14,12,0.9)",
+  },
 };
 
 export type Theme = typeof themes["dark"];

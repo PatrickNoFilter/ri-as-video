@@ -3,6 +3,8 @@ import { interpolate } from "remotion";
 import { Globe3D } from "./Globe3D";
 import beats from "../data/scene1_beats.json";
 import { themes, Variant } from "../theme";
+import { MarkerUnderline } from "../shots/MarkerUnderline";
+import { NeedleGauge } from "../shots/NeedleGauge";
 
 const B = beats as Record<string, any>;
 const SANS = "'DejaVu Sans', sans-serif";
@@ -47,6 +49,9 @@ export const Background: React.FC<{ t: number; variant?: Variant }> = ({ t, vari
 
       <div style={{ position: "absolute", left: 96, top: 104, fontFamily: SANS, fontWeight: 700, fontSize: 24, letterSpacing: 6, color: C.accent }}>G20 MIAMI · DESEMBER 2026</div>
       <div style={{ position: "absolute", right: 96, top: 106, fontFamily: SANS, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: C.dim }}>RI–AS · 7 KESEPAKATAN</div>
+      {variant === "news" && (
+        <div style={{ position: "absolute", right: 96, top: 146, fontFamily: SANS, fontWeight: 700, fontSize: 18, letterSpacing: 3, color: C.accentInk, background: C.accent, padding: "7px 14px", opacity: win(t, b2[0], b2[1], 0.2, 0.3) }}>SUMBER: DOKUMEN RI–AS · 2026</div>
+      )}
 
       <Section t={t} k="b1">
         {t < b1[1] + 0.6 && (
@@ -108,18 +113,23 @@ export const Background: React.FC<{ t: number; variant?: Variant }> = ({ t, vari
       </Section>
 
       <Section t={t} k="b5">
-        <div style={{ position: "absolute", left: 0, right: 0, top: 280, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: C.dim }}>TARGET PERTUMBUHAN</div>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 150, color: C.accent, lineHeight: 1.1 }}>8–10%</div>
-        <svg width={620} height={330} style={{ position: "absolute", left: 650, top: 350 }}>
+        {variant !== "news" && <div style={{ position: "absolute", left: 0, right: 0, top: 280, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: C.dim }}>TARGET PERTUMBUHAN</div>}
+        {variant !== "news" && <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 150, color: C.accent, lineHeight: 1.1 }}>8–10%</div>}
+        {variant === "news" ? <NeedleGauge start={Math.round(b5[0] * 30)} accent={C.accent} ink={C.ink} line={C.line} /> : <svg width={620} height={330} style={{ position: "absolute", left: 650, top: 350 }}>
           <path d="M 115 290 A 195 195 0 0 1 505 290" fill="none" stroke={C.line} strokeWidth={14} strokeLinecap="round" />
           <path d="M 115 290 A 195 195 0 0 1 505 290" fill="none" stroke={C.accent} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={`${0.82 * win(t, b5[0] + 0.2, b5[1], 0.6, 0.3)} 1`} />
-        </svg>
+        </svg>}
         <div style={{ position: "absolute", left: 0, right: 0, top: 720, textAlign: "center", fontFamily: SERIF, fontWeight: 600, fontSize: 40, color: C.ink }}>hilirisasi dipercepat · proyek mulai 2027</div>
       </Section>
 
       <Section t={t} k="b6">
         <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontSize: 76, color: C.ink }}>Mari kita bedah</div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 480, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontSize: 76, color: C.accent }}>satu per satu.</div>
+        {variant === "news" && (
+          <div style={{ position: "absolute", left: 700, top: 566 }}>
+            <MarkerUnderline width={520} color={C.ink} start={Math.round((b6[0] + 0.5) * 30)} />
+          </div>
+        )}
         <div style={{ position: "absolute", left: 0, right: 0, top: 620, display: "flex", justifyContent: "center", gap: 14 }}>
           {Array.from({ length: 7 }, (_, i) => (
             <div key={i} style={{ width: 12, height: 12, borderRadius: 6, background: i === 0 ? C.accent : C.line }} />

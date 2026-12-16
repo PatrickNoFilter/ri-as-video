@@ -13,5 +13,6 @@ export const RemotionRoot = () => (
   <>
     <Composition id="Scene1" {...base} defaultProps={{ variant: "dark" }} />
     <Composition id="Scene1Light" {...base} defaultProps={{ variant: "light" }} />
+    <Composition id="Scene1News" {...base} defaultProps={{ variant: "news" }} />
   </>
 );
