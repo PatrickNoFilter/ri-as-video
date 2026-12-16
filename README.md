@@ -7,17 +7,33 @@ Video explainer 16:9 tentang 7 kesepakatan RI–AS senilai USD 3,4 miliar (≈ R
 ```
 src/
   index.ts              entry Remotion
-  Root.tsx              registrasi Composition "Scene1"
+  Root.tsx              registrasi Composition (Scene1, Scene1Light, Scene1News)
   Scene1.tsx            komposisi: background + webcam + subtitle + audio
   components/
     Background.tsx      animasi grafis (globe, kartu MoU, angka, sektor, gauge)
     Subtitles.tsx       subtitle karaoke per kata
-  data/
-    scene1_words.json   kata + timing (hasil ASR yang disejajarkan dengan naskah)
-public/
-  media/                aset audio/video (tidak di-commit)
-  data/                 data subtitle scene
-work/                   pipeline & analisis (tidak di-commit)
+    CaptionNews.tsx     caption gaya caption-news (Lemo)
+  shots/
+    MarkerUnderline.tsx shot card marker-underline-title (ShotCraft)
+    NeedleGauge.tsx     shot card gauge-readout-moves (ShotCraft)
+  data/                 words, beats, manifest (hasil pipeline)
+pipeline/
+  run_all.sh            orkestrasi end-to-end
+  asr_transcribe.py     ASR offline (faster-whisper)
+  align_script.py       naskah ↔ kata ASR → work/alignment.json
+  preprocess.py         durasi narasi, sync webcam, musik, beat → manifest
+  syncnet_crops.py      crop wajah MediaPipe (opsional, untuk SyncNet)
+  syncnet_offset.py     offset webcam via fitur SyncNet (opsional)
+  timeline.py           timeline absolut (judul + kartu + scene)
+  subtitles.py          ASS karaoke → work/subs.ass
+  audio_mix.py          loudnorm, ducking, SFX → work/mix_final.wav
+  eval_visual.py        skor estetika CLIP, SSIM/PSNR, statistik frame
+manim/
+  deal_numbers.py       animasi angka USD 3,4 M → Rp 62,56 T
+docs/                   storyboard & naskah narasi
+vendor/                 skill library eksternal (tidak di-commit)
+public/                 media & data untuk Remotion (media tidak di-commit)
+work/                   artefak runtime pipeline (tidak di-commit)
 out/                    hasil render (tidak di-commit)
 ```
 
@@ -48,24 +64,41 @@ Hasil pada dua jendela 45 detik: offset **+69 frame (+2,76 dtk)** dan **+70 fram
 
 Timing kata berasal dari ASR offline (`faster-whisper small`, bahasa Indonesia), lalu kata naskah dipetakan ke kata ASR dengan difflib. Teks yang tampil memakai ejaan naskah, timing mengikuti suara. Subtitle ditempatkan sebaris dengan frame webcam (margin kiri 460 px, bawah 100 px) dan menyala per kata.
 
-## Pipeline pra-produksi
-
-`pipeline/preprocess.py` menjalankan tahap sebelum lapisan kreatif:
-
-1. **Deteksi durasi narasi** + interval bicara + beat grid (`librosa`).
-2. **Sinkronisasi webcam** memakai offset SyncNet (positif = webcam lebih maju).
-3. **Musik latar**: loop dengan crossfade 4 dtk, fade-in 1 dtk, fade-out 3 dtk, ducking −9 dB saat narasi, ramp 0,35 dtk.
-4. **Manifest** untuk Remotion: `public/data/manifest.json` (durasi, offset, beat, scene, path musik).
+## Pipeline end-to-end
 
 ```bash
-python3 pipeline/preprocess.py \
-  --narration assets/narration.wav --music assets/music.m4a \
-  --webcam assets/webcam.mkv --alignment work/alignment.json
+chmod +x pipeline/run_all.sh
+./pipeline/run_all.sh          # analisis + manifest
+./pipeline/run_all.sh render   # analisis + render Scene1News
 ```
 
-Lapisan kreatif yang dirujuk: **Lemo Opuscar** (gaya film), **video-shotcraft** (resep shot/movement), **Manim** (animasi angka), **librosa** (beat cuts), **Remotion** (render).
+Urutan stage:
 
-Catatan: Manim v0.22.1 terpasang; klip angka dirender dari `manim/deal_numbers.py` (`manim render -qh --fps 30 manim/deal_numbers.py DealNumbers`) lalu dipakai di Scene 1 lewat Remotion.
+| # | Stage | Output |
+|---|---|---|
+| 0 | `asr_transcribe.py` | `work/narration_asr.json` (kata + timing) |
+| 1 | `align_script.py` | `work/alignment.json` (scene, boundary, kata) |
+| 2 | `preprocess.py` | `public/data/manifest.json` (durasi, offset, beat, scene) |
+| 3 | `timeline.py` | `work/timeline.json` (judul, kartu bab, scene) |
+| 4 | `subtitles.py` | `work/subs.ass` |
+| 5 | `audio_mix.py` | `work/mix_final.wav` |
+| 6 | `remotion render` | `out/*.mp4` |
+
+**Dependensi:** Node 20+, ffmpeg, Python 3.13+ dengan `numpy scipy librosa pillow faster-whisper edge-tts`; opsional `syncnet-python` (+ bobot SyncNet) untuk mengukur offset webcam, dan `manim` untuk klip angka.
+
+Stage sinkronisasi webcam opsional:
+
+```bash
+python3 pipeline/syncnet_crops.py    # crop wajah 224x224 dari webcam
+python3 pipeline/syncnet_offset.py   # offset lebar +-10 dtk (25 fps)
+echo '{"offset_sec": 2.78}' > work/cam_offset.json
+```
+
+`preprocess.py` membaca `work/cam_offset.json`; tanpa file itu dipakai offset terukur 2,78 dtk.
+
+Lapisan kreatif: **Lemo Opuscar** (gaya film), **video-shotcraft** (resep shot/movement), **Manim** (animasi angka), **librosa** (beat cuts), **Remotion** (render).
+
+Catatan: Manim v0.22.1 terpasang; klip angka dirender dari `manim/deal_numbers.py` (`manim render -qh --fps 30 manim/deal_numbers.py DealNumbers`).
 
 ## Lapisan gaya & shot
 
