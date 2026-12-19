@@ -3,6 +3,9 @@ work/
 out/
 assets/
 public/media/
+public/data/
+docs/
+src/data/manifest.json
 .DS_Store
 *.log
 graphics/

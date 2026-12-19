@@ -16,7 +16,7 @@ src/
   shots/
     MarkerUnderline.tsx shot card marker-underline-title (ShotCraft)
     NeedleGauge.tsx     shot card gauge-readout-moves (ShotCraft)
-  data/                 words, beats, manifest (hasil pipeline)
+  data/                 timing kata & beat subtitle (input komponen; manifest.json hasil pipeline tidak di-commit)
 pipeline/
   run_all.sh            orkestrasi end-to-end
   asr_transcribe.py     ASR offline (faster-whisper)
@@ -30,9 +30,9 @@ pipeline/
   eval_visual.py        skor estetika CLIP, SSIM/PSNR, statistik frame
 manim/
   deal_numbers.py       animasi angka USD 3,4 M → Rp 62,56 T
-docs/                   storyboard & naskah narasi
+docs/                   storyboard & naskah narasi (tidak di-commit)
 vendor/                 skill library eksternal (tidak di-commit)
-public/                 media & data untuk Remotion (media tidak di-commit)
+public/                 media untuk Remotion (media & data hasil pipeline tidak di-commit)
 work/                   artefak runtime pipeline (tidak di-commit)
 out/                    hasil render (tidak di-commit)
 ```
@@ -109,4 +109,6 @@ Catatan: Manim v0.22.1 terpasang; klip angka dirender dari `manim/deal_numbers.p
 
 ## Aset
 
-File sumber (webcam `.mkv`, narasi `.wav`, musik) dan hasil render tidak di-commit karena besar. Simpan di `public/media/` sebelum render.
+Repo ini hanya berisi pipeline pembuatan video: konten (naskah & storyboard di `docs/`), media besar (webcam `.mkv`, narasi `.wav`, musik) dan artefak hasil pipeline (`public/data/`, `src/data/manifest.json`) tidak di-commit. Simpan media di `public/media/` sebelum render.
+
+Yang tetap di-commit sebagai bagian pipeline: `src/data/scene1_words.json` dan `src/data/scene1_beats.json` (timing kata & beat yang di-import komponen Remotion; saat ini prepared manual/ASR, belum ada generator di repo).
